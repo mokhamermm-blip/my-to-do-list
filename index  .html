@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Website - To-Do List</title>
+</head>
+<body>
+
+    <div class="box">
+        <h1>My To-Do list</h1>
+        
+        <div class="inputs">
+            <input type="text" id="inputText" />
+            <button onclick="addTask()">add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+
+        <p id="total">Total Tasks: 0</p>
+    </div>
+
+    <script>
+        let tasks = [];
+
+        function addTask() {
+            let input = document.getElementById("inputText");
+            let new_task = input.value.trim();
+
+            if (new_task !== "") {
+                tasks.push(new_task);
+                displayTasks();
+                input.value = "";
+                console.log(tasks);
+            }
+        }
+
+        // دالة الحذف القديمة لحذف آخر عنصر مضاف
+        function remove() {
+            if (tasks.length > 0) {
+                tasks.pop();
+                displayTasks();
+                console.log(tasks);
+            } else {
+                alert("no tasks ❌❌");
+            }
+        }
+
+        // دالة مخصصة لحذف المهمة فوراً عند تفعيل الـ Checkbox
+        function removeTaskByCheckbox(index) {
+            tasks.splice(index, 1); // حذف العنصر المحدد من المصفوفة
+            displayTasks(); // إعادة تحديث القائمة على الشاشة
+            console.log(tasks);
+        }
+
+        function displayTasks() {
+            let list = document.getElementById("taskList");
+            list.innerHTML = ""; 
+
+            for (let i = 0; i < tasks.length; i++) {
+                let li = document.createElement("li");
+                
+                // 1. إنشاء عنصر الـ checkbox
+                let checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                
+                // ربط حدث التغيير بدالة الحذف الفوري
+                checkbox.setAttribute("onchange", `removeTaskByCheckbox(${i})`);
+                
+                // 2. إضافة النص بجانب الـ checkbox
+                let textNode = document.createTextNode(" " + tasks[i]);
+                
+                li.appendChild(checkbox);
+                li.appendChild(textNode);
+                list.appendChild(li);
+            }
+
+            document.getElementById("total").textContent = "Total Tasks: " + tasks.length;
+        }
+    </script>
+</body>
+</html>
